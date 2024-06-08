@@ -365,7 +365,7 @@ Obsoletes: sgabios-bin <= 1:0.20180715git-10.fc38
 
 Summary: QEMU is a FAST! processor emulator
 Name: qemu
-Version: 8.2.2
+Version: 8.2.4
 Release: %{baserelease}%{?rcrel}%{?dist}
 Epoch: 2
 License: Apache-2.0 AND BSD-2-Clause AND BSD-3-Clause AND FSFAP AND GPL-1.0-or-later AND GPL-2.0-only AND GPL-2.0-or-later AND GPL-2.0-or-later WITH GCC-exception-2.0 AND LGPL-2.0-only AND LGPL-2.0-or-later AND LGPL-2.1-only AND LGPL-2.1-or-later AND MIT AND LicenseRef-Fedora-Public-Domain AND CC-BY-3.0
@@ -378,14 +378,12 @@ Source1: %{dlurl}/%{name}-%{version}%{?rcstr}.tar.xz.sig
 Source2: gpgkey-CEACC9E15534EBABB82D3FA03353C9CEF108B584.gpg
 
 # Fix user-emulation of FIFREEZE and FITHAW ioctls
-# Posted upstream 20-02-2024
+# included in 9.0 but not 8.2.x
 # https://lists.nongnu.org/archive/html/qemu-devel/2024-02/msg03971.html
 Patch: qemu-fifreeze-fithaw.patch
 
-# ppc/spapr: Initialize max_cpus limit to SPAPR_IRQ_NR_IPIS
-# https://bugzilla.redhat.com/show_bug.cgi?id=2265982
-Patch: https://github.com/qemu/qemu/commit/2df5c1f5b014126595a26c6797089d284a3b211c.patch
-Patch: https://github.com/qemu/qemu/commit/c4f91d7b7be76c47015521ab0109c6e998a369b0.patch
+# included in QEMU 8.2.5
+Patch: kvm-unit-tests-fix-xsave-flat.patch
 
 Source10: qemu-guest-agent.service
 Source11: 99-qemu-guest-agent.rules
@@ -3152,6 +3150,10 @@ useradd -r -u 107 -g qemu -G kvm -d / -s /sbin/nologin \
 
 
 %changelog
+* Sat Jun 08 2024 Cole Robinson <crobinso@redhat.com> - 8.2.4-1
+- New release qemu 8.2.4
+- Remove obsolete patches and include fix for kvm-unit-tests CI
+
 * Wed Mar 06 2024 Cole Robinson <crobinso@redhat.com> - 8.2.2-1
 - New release qemu 8.2.2
 
