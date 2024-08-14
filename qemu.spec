@@ -365,7 +365,7 @@ Obsoletes: sgabios-bin <= 1:0.20180715git-10.fc38
 
 Summary: QEMU is a FAST! processor emulator
 Name: qemu
-Version: 8.2.4
+Version: 8.2.6
 Release: %{baserelease}%{?rcrel}%{?dist}
 Epoch: 2
 License: Apache-2.0 AND BSD-2-Clause AND BSD-3-Clause AND FSFAP AND GPL-1.0-or-later AND GPL-2.0-only AND GPL-2.0-or-later AND GPL-2.0-or-later WITH GCC-exception-2.0 AND LGPL-2.0-only AND LGPL-2.0-or-later AND LGPL-2.1-only AND LGPL-2.1-or-later AND MIT AND LicenseRef-Fedora-Public-Domain AND CC-BY-3.0
@@ -378,12 +378,9 @@ Source1: %{dlurl}/%{name}-%{version}%{?rcstr}.tar.xz.sig
 Source2: gpgkey-CEACC9E15534EBABB82D3FA03353C9CEF108B584.gpg
 
 # Fix user-emulation of FIFREEZE and FITHAW ioctls
-# included in 9.0 but not 8.2.x
+# included in 9.0 but won't be in 8.2.x
 # https://lists.nongnu.org/archive/html/qemu-devel/2024-02/msg03971.html
 Patch: qemu-fifreeze-fithaw.patch
-
-# included in QEMU 8.2.5
-Patch: kvm-unit-tests-fix-xsave-flat.patch
 
 Source10: qemu-guest-agent.service
 Source11: 99-qemu-guest-agent.rules
@@ -3150,6 +3147,9 @@ useradd -r -u 107 -g qemu -G kvm -d / -s /sbin/nologin \
 
 
 %changelog
+* Wed Aug 14 2024 Cole Robinson <crobinso@redhat.com> - 8.2.6-1
+- New release qemu 8.2.6
+
 * Sat Jun 08 2024 Cole Robinson <crobinso@redhat.com> - 8.2.4-1
 - New release qemu 8.2.4
 - Remove obsolete patches and include fix for kvm-unit-tests CI
