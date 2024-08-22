@@ -361,7 +361,7 @@ Obsoletes: sgabios-bin <= 1:0.20180715git-10.fc38
 %endif
 
 # To prevent rpmdev-bumpspec breakage
-%global baserelease 1
+%global baserelease 2
 
 Summary: QEMU is a FAST! processor emulator
 Name: qemu
@@ -381,6 +381,12 @@ Source2: gpgkey-CEACC9E15534EBABB82D3FA03353C9CEF108B584.gpg
 # included in 9.0 but won't be in 8.2.x
 # https://lists.nongnu.org/archive/html/qemu-devel/2024-02/msg03971.html
 Patch: qemu-fifreeze-fithaw.patch
+
+# Upstream fix for POWER CPU hotplug crash (RHBZ#2304078)
+Patch: 0001-accel-kvm-Extract-common-KVM-vCPU-creation-parking-c.patch
+Patch: 0002-accel-kvm-Introduce-kvm_create_and_park_vcpu-helper.patch
+Patch: 0003-cpu-common.c-export-cpu_get_free_index-to-be-reused-.patch
+Patch: 0004-target-ppc-handle-vcpu-hotplug-failure-gracefully.patch
 
 Source10: qemu-guest-agent.service
 Source11: 99-qemu-guest-agent.rules
@@ -3147,6 +3153,9 @@ useradd -r -u 107 -g qemu -G kvm -d / -s /sbin/nologin \
 
 
 %changelog
+* Thu Aug 22 2024 Richard W.M. Jones <rjones@redhat.com> - 8.2.6-2
+- Fix for POWER CPU hotplug crash (RHBZ#2304078)
+
 * Wed Aug 14 2024 Cole Robinson <crobinso@redhat.com> - 8.2.6-1
 - New release qemu 8.2.6
 
