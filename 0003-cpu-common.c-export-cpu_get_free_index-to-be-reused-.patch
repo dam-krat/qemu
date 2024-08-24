@@ -1,7 +1,7 @@
 From 05541bdcd8dd961a91bed3c823dd6ba7af6a2513 Mon Sep 17 00:00:00 2001
 From: Harsh Prateek Bora <harshpb@linux.ibm.com>
 Date: Tue, 18 Jun 2024 13:53:53 +0530
-Subject: [PATCH 3/4] cpu-common.c: export cpu_get_free_index to be reused
+Subject: [PATCH 3/9] cpu-common.c: export cpu_get_free_index to be reused
  later
 
 This helper provides an easy way to identify the next available free cpu

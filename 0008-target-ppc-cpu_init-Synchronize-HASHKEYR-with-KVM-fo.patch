@@ -1,0 +1,36 @@
+From ac002a1c203776e953fc96fad9f438ee8bdc36dc Mon Sep 17 00:00:00 2001
+From: Shivaprasad G Bhat <sbhat@linux.ibm.com>
+Date: Wed, 5 Jun 2024 15:58:12 +0000
+Subject: [PATCH 8/9] target/ppc/cpu_init: Synchronize HASHKEYR with KVM for
+ migration
+
+The patch enables HASHKEYR migration by hooking with the
+"KVM one reg" ID KVM_REG_PPC_HASHKEYR.
+
+Signed-off-by: Shivaprasad G Bhat <sbhat@linux.ibm.com>
+Signed-off-by: Nicholas Piggin <npiggin@gmail.com>
+(cherry picked from commit 843b243f8620a92f5ff652550b61fc724e5d520c)
+---
+ target/ppc/cpu_init.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/target/ppc/cpu_init.c b/target/ppc/cpu_init.c
+index 306102c6bf..a16c5a3f9f 100644
+--- a/target/ppc/cpu_init.c
++++ b/target/ppc/cpu_init.c
+@@ -5773,10 +5773,10 @@ static void register_power10_hash_sprs(CPUPPCState *env)
+         ((uint64_t)g_rand_int(rand) << 32) | (uint64_t)g_rand_int(rand);
+     g_rand_free(rand);
+ #endif
+-    spr_register(env, SPR_HASHKEYR, "HASHKEYR",
++    spr_register_kvm(env, SPR_HASHKEYR, "HASHKEYR",
+             SPR_NOACCESS, SPR_NOACCESS,
+             &spr_read_generic, &spr_write_generic,
+-            hashkeyr_initial_value);
++            KVM_REG_PPC_HASHKEYR, hashkeyr_initial_value);
+     spr_register_hv(env, SPR_HASHPKEYR, "HASHPKEYR",
+             SPR_NOACCESS, SPR_NOACCESS,
+             SPR_NOACCESS, SPR_NOACCESS,
+-- 
+2.46.0
+

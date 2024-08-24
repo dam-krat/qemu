@@ -1,7 +1,7 @@
 From ec99e30331da821d9529e1b41ad226b0736d0e5d Mon Sep 17 00:00:00 2001
 From: Harsh Prateek Bora <harshpb@linux.ibm.com>
 Date: Tue, 18 Jun 2024 13:53:52 +0530
-Subject: [PATCH 2/4] accel/kvm: Introduce kvm_create_and_park_vcpu() helper
+Subject: [PATCH 2/9] accel/kvm: Introduce kvm_create_and_park_vcpu() helper
 
 There are distinct helpers for creating and parking a KVM vCPU.
 However, there can be cases where a platform needs to create and

@@ -1,7 +1,7 @@
 From 182707681cf1675974e76c67045713b030109f63 Mon Sep 17 00:00:00 2001
 From: Harsh Prateek Bora <harshpb@linux.ibm.com>
 Date: Tue, 18 Jun 2024 13:53:54 +0530
-Subject: [PATCH 4/4] target/ppc: handle vcpu hotplug failure gracefully
+Subject: [PATCH 4/9] target/ppc: handle vcpu hotplug failure gracefully
 
 On ppc64, the PowerVM hypervisor runs with limited memory and a VCPU
 creation during hotplug may fail during kvm_ioctl for KVM_CREATE_VCPU,

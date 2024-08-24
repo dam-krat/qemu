@@ -1,7 +1,7 @@
 From 055b19e8e49f8e5a7fba6bdbbde0813aae7ed19e Mon Sep 17 00:00:00 2001
 From: Salil Mehta <salil.mehta@huawei.com>
 Date: Tue, 16 Jul 2024 12:14:56 +0100
-Subject: [PATCH 1/4] accel/kvm: Extract common KVM vCPU {creation,parking}
+Subject: [PATCH 1/9] accel/kvm: Extract common KVM vCPU {creation,parking}
  code
 
 KVM vCPU creation is done once during the vCPU realization when Qemu vCPU thread

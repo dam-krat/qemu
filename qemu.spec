@@ -361,7 +361,7 @@ Obsoletes: sgabios-bin <= 1:0.20180715git-10.fc38
 %endif
 
 # To prevent rpmdev-bumpspec breakage
-%global baserelease 2
+%global baserelease 3
 
 Summary: QEMU is a FAST! processor emulator
 Name: qemu
@@ -387,6 +387,13 @@ Patch: 0001-accel-kvm-Extract-common-KVM-vCPU-creation-parking-c.patch
 Patch: 0002-accel-kvm-Introduce-kvm_create_and_park_vcpu-helper.patch
 Patch: 0003-cpu-common.c-export-cpu_get_free_index-to-be-reused-.patch
 Patch: 0004-target-ppc-handle-vcpu-hotplug-failure-gracefully.patch
+
+# Upstream fix for nested KVM guest migration (RHBZ#2307510)
+Patch: 0005-linux-header-PPC-KVM-Update-one-reg-ids-for-DEXCR-HA.patch
+Patch: 0006-target-ppc-Restore-H-DEXCR-to-64-bits.patch
+Patch: 0007-target-ppc-cpu_init-Synchronize-DEXCR-with-KVM-for-m.patch
+Patch: 0008-target-ppc-cpu_init-Synchronize-HASHKEYR-with-KVM-fo.patch
+Patch: 0009-target-ppc-cpu_init-Synchronize-HASHPKEYR-with-KVM-f.patch
 
 Source10: qemu-guest-agent.service
 Source11: 99-qemu-guest-agent.rules
@@ -3153,6 +3160,9 @@ useradd -r -u 107 -g qemu -G kvm -d / -s /sbin/nologin \
 
 
 %changelog
+* Sat Aug 24 2024 Richard W.M. Jones <rjones@redhat.com> - 8.2.6-3
+- Fix for nested KVM guest migration (RHBZ#2307510)
+
 * Thu Aug 22 2024 Richard W.M. Jones <rjones@redhat.com> - 8.2.6-2
 - Fix for POWER CPU hotplug crash (RHBZ#2304078)
 

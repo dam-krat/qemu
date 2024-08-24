@@ -1,0 +1,35 @@
+From 5a33c75b5dc2179e0661800d0965e5a19c20c944 Mon Sep 17 00:00:00 2001
+From: Shivaprasad G Bhat <sbhat@linux.ibm.com>
+Date: Wed, 5 Jun 2024 15:58:02 +0000
+Subject: [PATCH 7/9] target/ppc/cpu_init: Synchronize DEXCR with KVM for
+ migration
+
+The patch enables DEXCR migration by hooking with the
+"KVM one reg" ID KVM_REG_PPC_DEXCR.
+
+Signed-off-by: Shivaprasad G Bhat <sbhat@linux.ibm.com>
+Signed-off-by: Nicholas Piggin <npiggin@gmail.com>
+(cherry picked from commit ca85beb4b783064781a3295feaa7b1a8645f2df9)
+---
+ target/ppc/cpu_init.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/target/ppc/cpu_init.c b/target/ppc/cpu_init.c
+index 4ddd191078..306102c6bf 100644
+--- a/target/ppc/cpu_init.c
++++ b/target/ppc/cpu_init.c
+@@ -5786,9 +5786,9 @@ static void register_power10_hash_sprs(CPUPPCState *env)
+ 
+ static void register_power10_dexcr_sprs(CPUPPCState *env)
+ {
+-    spr_register(env, SPR_DEXCR, "DEXCR",
++    spr_register_kvm(env, SPR_DEXCR, "DEXCR",
+             SPR_NOACCESS, SPR_NOACCESS,
+-            &spr_read_generic, &spr_write_generic,
++            &spr_read_generic, &spr_write_generic, KVM_REG_PPC_DEXCR,
+             0);
+ 
+     spr_register(env, SPR_UDEXCR, "DEXCR",
+-- 
+2.46.0
+
