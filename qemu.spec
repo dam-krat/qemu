@@ -361,7 +361,7 @@ Obsoletes: sgabios-bin <= 1:0.20180715git-10.fc38
 %endif
 
 # To prevent rpmdev-bumpspec breakage
-%global baserelease 3
+%global baserelease 4
 
 Summary: QEMU is a FAST! processor emulator
 Name: qemu
@@ -394,6 +394,9 @@ Patch: 0006-target-ppc-Restore-H-DEXCR-to-64-bits.patch
 Patch: 0007-target-ppc-cpu_init-Synchronize-DEXCR-with-KVM-for-m.patch
 Patch: 0008-target-ppc-cpu_init-Synchronize-HASHKEYR-with-KVM-fo.patch
 Patch: 0009-target-ppc-cpu_init-Synchronize-HASHPKEYR-with-KVM-f.patch
+
+# Fix launching qemu with virtio GL enabled, but not spice GL
+Patch: 0010-virtio-gpu-gl-declare-dependency-on-ui-opengl.patch
 
 Source10: qemu-guest-agent.service
 Source11: 99-qemu-guest-agent.rules
@@ -3160,6 +3163,9 @@ useradd -r -u 107 -g qemu -G kvm -d / -s /sbin/nologin \
 
 
 %changelog
+* Tue Sep 17 2024 Cole Robinson <crobinso@redhat.com> - 8.2.6-4
+- Fix launching qemu with virtio GL enabled, but not spice GL
+
 * Sat Aug 24 2024 Richard W.M. Jones <rjones@redhat.com> - 8.2.6-3
 - Fix for nested KVM guest migration (RHBZ#2307510)
 
