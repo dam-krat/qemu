@@ -1,0 +1,43 @@
+From 112665192c51bca17a3905306018659910a7df49 Mon Sep 17 00:00:00 2001
+From: Benjamin Gray <bgray@linux.ibm.com>
+Date: Wed, 20 Mar 2024 12:50:24 +1100
+Subject: [PATCH 6/9] target/ppc: Restore [H]DEXCR to 64-bits
+
+The DEXCR emulation was recently changed to a 32-bit register, possibly
+because it does have a 32-bit read-only view. It is a full 64-bit
+SPR though, so use the corresponding 64-bit write functions.
+
+Fixes: fbda88f7abdee ("target/ppc: Fix width of some 32-bit SPRs")
+Reviewed-by: Nicholas Piggin <npiggin@gmail.com>
+Signed-off-by: Benjamin Gray <bgray@linux.ibm.com>
+Signed-off-by: Nicholas Piggin <npiggin@gmail.com>
+(cherry picked from commit 978897a572e975faad912a473815a668a43d9f1f)
+---
+ target/ppc/cpu_init.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/target/ppc/cpu_init.c b/target/ppc/cpu_init.c
+index 40fe14a6c2..4ddd191078 100644
+--- a/target/ppc/cpu_init.c
++++ b/target/ppc/cpu_init.c
+@@ -5788,7 +5788,7 @@ static void register_power10_dexcr_sprs(CPUPPCState *env)
+ {
+     spr_register(env, SPR_DEXCR, "DEXCR",
+             SPR_NOACCESS, SPR_NOACCESS,
+-            &spr_read_generic, &spr_write_generic32,
++            &spr_read_generic, &spr_write_generic,
+             0);
+ 
+     spr_register(env, SPR_UDEXCR, "DEXCR",
+@@ -5799,7 +5799,7 @@ static void register_power10_dexcr_sprs(CPUPPCState *env)
+     spr_register_hv(env, SPR_HDEXCR, "HDEXCR",
+             SPR_NOACCESS, SPR_NOACCESS,
+             SPR_NOACCESS, SPR_NOACCESS,
+-            &spr_read_generic, &spr_write_generic32,
++            &spr_read_generic, &spr_write_generic,
+             0);
+ 
+     spr_register(env, SPR_UHDEXCR, "HDEXCR",
+-- 
+2.46.0
+

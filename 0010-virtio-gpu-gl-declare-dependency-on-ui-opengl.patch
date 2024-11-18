@@ -1,0 +1,33 @@
+From cc455d7eef7f1c7be58eddc9d76ae1a99d293b65 Mon Sep 17 00:00:00 2001
+Message-ID: <cc455d7eef7f1c7be58eddc9d76ae1a99d293b65.1726588047.git.crobinso@redhat.com>
+From: =?UTF-8?q?Marc-Andr=C3=A9=20Lureau?= <marcandre.lureau@redhat.com>
+Date: Mon, 17 Jun 2024 12:27:56 +0400
+Subject: [PATCH] virtio-gpu-gl: declare dependency on ui-opengl
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+Content-type: text/plain
+
+Since commit e8a2db94 "virtio-gpu-virgl: teach it to get the QEMU EGL
+display", virtio-gl depends on ui-opengl symbol "qemu_egl_display".
+
+Resolves: https://gitlab.com/qemu-project/qemu/-/issues/2391
+Fixes: e8a2db94 ("virtio-gpu-virgl: teach it to get the QEMU EGL display")
+Signed-off-by: Marc-André Lureau <marcandre.lureau@redhat.com>
+Signed-off-by: Cole Robinson <crobinso@redhat.com>
+---
+ hw/display/virtio-gpu-gl.c | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/hw/display/virtio-gpu-gl.c b/hw/display/virtio-gpu-gl.c
+index e06be60dfb..952820a425 100644
+--- a/hw/display/virtio-gpu-gl.c
++++ b/hw/display/virtio-gpu-gl.c
+@@ -170,3 +170,4 @@ static void virtio_register_types(void)
+ type_init(virtio_register_types)
+ 
+ module_dep("hw-display-virtio-gpu");
++module_dep("ui-opengl");
+-- 
+2.46.0
+
