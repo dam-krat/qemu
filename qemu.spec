@@ -3162,6 +3162,9 @@ useradd -r -u 107 -g qemu -G kvm -d / -s /sbin/nologin \
 
 
 %changelog
+* Sun Nov 23 2025 Dam Krat <damkrat@mailence.com> - 8.2.6-5
+- Fix sched_attr being defined both by glibc and qemu code
+
 * Tue Sep 17 2024 Cole Robinson <crobinso@redhat.com> - 8.2.6-4
 - Fix launching qemu with virtio GL enabled, but not spice GL
 
