@@ -394,6 +394,9 @@ Patch: 0009-target-ppc-cpu_init-Synchronize-HASHPKEYR-with-KVM-f.patch
 # Fix launching qemu with virtio GL enabled, but not spice GL
 Patch: 0010-virtio-gpu-gl-declare-dependency-on-ui-opengl.patch
 
+# Define sched_attr conditionally on SCHED_ATTR_SIZE_VER0
+Patch: 0021-define-sched_attr-conditionally.patch
+
 Source10: qemu-guest-agent.service
 Source11: 99-qemu-guest-agent.rules
 Source12: bridge.conf
