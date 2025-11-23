@@ -1,27 +1,33 @@
-glibc 2.41+ has added [1] definitions for sched_setattr and sched_getattr functions
-and struct sched_attr. Therefore, it needs to be checked for here as well before
-defining sched_attr
+From 27a8d899c7a100fd5aa040a8b993bb257687c393 Mon Sep 17 00:00:00 2001
+From: Khem Raj <raj.khem@gmail.com>
+Date: Fri, 7 Feb 2025 16:09:20 +0000
+Subject: [PATCH] linux-user: Do not define struct sched_attr if libc headers
+ do
 
-Define sched_attr conditionally on SCHED_ATTR_SIZE_VER0
+glibc 2.41+ has added [1] definitions for sched_setattr and
+sched_getattr functions and struct sched_attr.  Therefore, it needs
+to be checked for here as well before defining sched_attr, to avoid
+a compilation failure.
 
-Fixes builds with glibc/trunk
+Define sched_attr conditionally only when SCHED_ATTR_SIZE_VER0 is
+not defined.
 
 [1] https://sourceware.org/git/?p=glibc.git;a=commitdiff;h=21571ca0d70302909cf72707b2a7736cf12190a0;hp=298bc488fdc047da37482f4003023cb9adef78f8
 
 Signed-off-by: Khem Raj <raj.khem@gmail.com>
-Cc: Laurent Vivier <laurent@vivier.eu>
-Cc: Paolo Bonzini <pbonzini@redhat.com>
+Resolves: https://gitlab.com/qemu-project/qemu/-/issues/2799
+Cc: qemu-stable@nongnu.org
+Reviewed-by: Peter Maydell <peter.maydell@linaro.org>
+Signed-off-by: Peter Maydell <peter.maydell@linaro.org>
 ---
-v2: Use SCHED_ATTR_SIZE_VER0 instead of glibc version check
-
  linux-user/syscall.c | 4 +++-
  1 file changed, 3 insertions(+), 1 deletion(-)
 
 diff --git a/linux-user/syscall.c b/linux-user/syscall.c
-index 1354e75694..caecbb765d 100644
+index 6ee02383daf..df5ed18062c 100644
 --- a/linux-user/syscall.c
 +++ b/linux-user/syscall.c
-@@ -359,7 +359,8 @@ _syscall3(int, sys_sched_getaffinity, pid_t, pid, unsigned int, len,
+@@ -360,7 +360,8 @@ _syscall3(int, sys_sched_getaffinity, pid_t, pid, unsigned int, len,
  #define __NR_sys_sched_setaffinity __NR_sched_setaffinity
  _syscall3(int, sys_sched_setaffinity, pid_t, pid, unsigned int, len,
            unsigned long *, user_mask_ptr);
@@ -31,7 +37,7 @@ index 1354e75694..caecbb765d 100644
  struct sched_attr {
      uint32_t size;
      uint32_t sched_policy;
-@@ -372,6 +373,7 @@ struct sched_attr {
+@@ -373,6 +374,7 @@ struct sched_attr {
      uint32_t sched_util_min;
      uint32_t sched_util_max;
  };
@@ -39,3 +45,6 @@ index 1354e75694..caecbb765d 100644
  #define __NR_sys_sched_getattr __NR_sched_getattr
  _syscall4(int, sys_sched_getattr, pid_t, pid, struct sched_attr *, attr,
            unsigned int, size, unsigned int, flags);
+-- 
+GitLab
+
